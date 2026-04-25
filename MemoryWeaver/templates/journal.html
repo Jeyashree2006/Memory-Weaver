@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal | Memory Weaver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='journal.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Memory Weaver</div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('journal') }}" class="active">Journal</a></li>
+    <li><a href="{{ url_for('people') }}">People</a></li>
+    <li><a href="{{ url_for('calendar') }}">Calendar</a></li>
+    <li><a href="{{ url_for('profile') }}">Profile</a></li>
+    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+  </ul>
+</nav>
+<h3 style="text-align:center; margin-bottom: 20px;">Welcome, {{ username }} 👋</h3>
+
+<!-- Search Memory Button -->
+<div style="text-align: right; margin: 0 20px 20px 0;">
+  <center>
+    <a href="{{ url_for('memory_query') }}" 
+       class="btn btn-primary search-btn">
+       🔍 Search Memory
+    </a>
+</center>
+
+</div>
+
+<section class="journal-section">
+  <div class="journal-card">
+    <h2>🧠 Write Your Memory</h2>
+    <form method="POST" action="{{ url_for('save_journal') }}">
+      <input type="text" name="title" placeholder="Journal Title" required>
+      <textarea name="content" placeholder="Start writing here..." required></textarea>
+      <div class="btn-group">
+        <button type="button" class="btn record">🎙 Speak</button>
+        <button type="submit" class="btn save">💾 Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="recent-card">
+    <h3>🗓 Recent Entries</h3>
+    {% if entries %}
+      <ul>
+        {% for entry in entries %}
+          <li>
+            <a class="recent-title" href="{{ url_for('view_journal', entry_id=entry[0]) }}">
+              {{ entry[1] }}
+            </a>
+            <div class="date">{{ entry[3] }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No entries found.</p>
+    {% endif %}
+  </div>
+</section>
+<script>
+const speakBtn = document.querySelector(".record");
+const textarea = document.querySelector("textarea");
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+
+  speakBtn.addEventListener("click", () => {
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    textarea.value += event.results[0][0].transcript;
+  };
+
+  recognition.onerror = (event) => {
+    alert("Speech recognition error: " + event.error);
+  };
+} else {
+  alert("Speech recognition not supported in this browser");
+}
+</script>

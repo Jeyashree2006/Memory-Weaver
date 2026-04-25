@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar | Memory Weaver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='calendar.css') }}">
+</head>
+<body>
+  <!-- Constant Navbar -->
+  <nav class="navbar">
+    <div class="logo">Memory Weaver</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('journal') }}">Journal</a></li>
+      <li><a href="{{ url_for('people') }}">People</a></li>
+      <li><a href="{{ url_for('calendar') }}"class="active">Calendar</a></li>
+      <li><a href="{{ url_for('profile') }}">Profile</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Calendar Section -->
+  <section class="calendar-section">
+    <div class="calendar-box">
+      <h2>🗓️ Your Memory Calendar</h2>
+      <p>Select a date to recall your memories.</p>
+
+      <input type="date" id="memoryDate" class="date-picker">
+
+      <button class="view-btn">View Memories</button>
+
+      <div id="memoryOutput" class="memory-output">
+        <!-- Memories for selected date will appear here -->
+      </div>
+    </div>
+  </section>
+
+<script>
+const btn = document.querySelector(".view-btn");
+const output = document.getElementById("memoryOutput");
+const dateInput = document.getElementById("memoryDate");
+
+btn.addEventListener("click", async () => {
+  const selectedDate = dateInput.value;
+
+  if (!selectedDate) {
+    output.innerHTML = "<p class='warning'>⚠️ Please select a date first!</p>";
+    return;
+  }
+
+  const response = await fetch(`/get_memory?date=${selectedDate}`);
+  const data = await response.json();
+
+  if (data.status === "ok") {
+    let memoriesHTML = `
+      <h3>Memories from ${selectedDate}</h3>
+    `;
+
+    data.memories.forEach(m => {
+      memoriesHTML += `
+        <div class="memory-card">
+          <h4>${m.title}</h4>
+          <p>${m.content}</p>
+          <small>🕒 ${m.datetime}</small>
+        </div>
+      `;
+    });
+
+    output.innerHTML = memoriesHTML;
+
+  } else {
+    output.innerHTML = `
+      <p class="warning">😕 No memories found for this date.</p>
+    `;
+  }
+});
+</script>
+
+</body>
+</html>

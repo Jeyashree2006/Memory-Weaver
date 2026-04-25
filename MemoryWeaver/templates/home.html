@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Weaver | Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Memory Weaver</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('journal') }}">Journal</a></li>
+        <li><a href="{{ url_for('people') }}">People</a></li>
+        <li><a href="{{ url_for('calendar') }}">Calendar</a></li>
+        <li><a href="{{ url_for('profile') }}">Profile</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+  <div class="hero-content">
+    <h1>Welcome, {{ username }} 👋</h1>
+    <p>Capture Your Memories. Relive Your Story with Memory Weaver.</p>
+
+    <!-- New line added for Alzheimer’s / Memory Loss usefulness -->
+    <p style="font-size: 18px; margin-top: 10px; color: #f2e9ff;">
+      🌟 Designed to support early-stage memory loss and Alzheimer’s patients by helping them recall moments easily.
+    </p>
+
+    <a href="{{ url_for('journal') }}" class="btn">Start Journaling</a>
+  </div>
+</section>
+
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Key Features</h2>
+    <div class="feature-container">
+
+      <div class="feature-card">
+        <h3>🗣️ Speech to Text</h3>
+        <p>Let our AI convert your speech into memories.</p>
+      </div>
+
+      <div class="feature-card">
+  <h3>🔍 Smart Memory Search</h3>
+  <p>Instantly find memories using AI—search by time, topic, or people.</p>
+</div>
+
+
+      <div class="feature-card">
+        <h3>👥 People Recognition</h3>
+        <p>Focus on people who matter in your life.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>🗓️ Recall by Date</h3>
+        <p>View memories from any day with one click.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Memory Weaver | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

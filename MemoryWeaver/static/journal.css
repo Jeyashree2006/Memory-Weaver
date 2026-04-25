@@ -1,0 +1,218 @@
+/* ------------------- GLOBAL ------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+  color: #333;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* ------------------- NAVBAR ------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #6a0dad;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #6a0dad;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+/* ------------------- JOURNAL SECTION ------------------- */
+.journal-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  padding: 60px;
+  flex-wrap: wrap;
+}
+
+/* JOURNAL CARD */
+.journal-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  padding: 35px 40px;
+  flex: 1 1 550px;
+  max-width: 700px;
+  transition: transform 0.3s ease;
+}
+
+.journal-card:hover {
+  transform: translateY(-5px);
+}
+
+.journal-card input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  background: #faf8ff;
+}
+
+.journal-card input[type="text"]:focus {
+  border-color: #6a0dad;
+}
+
+textarea {
+  width: 100%;
+  height: 220px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+  background: #faf8ff;
+  transition: border 0.3s ease;
+}
+
+textarea:focus {
+  border-color: #6a0dad;
+}
+
+/* Buttons */
+.btn-group {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.record {
+  background: #fff;
+  color: #6a0dad;
+  border: 2px solid #6a0dad;
+}
+
+.btn.record:hover {
+  background: #6a0dad;
+  color: #fff;
+}
+
+.btn.save {
+  background: #6a0dad;
+  color: #fff;
+}
+
+.btn.save:hover {
+  background: #8e44ad;
+}
+
+/* ------------------- RECENT ENTRIES ------------------- */
+.recent-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  padding: 30px;
+  max-width: 350px;
+  flex: 1 1 300px;
+}
+.recent-card ul li a {
+  text-decoration: none;
+  color: #6a0dad;
+  font-weight: 500;
+  padding: 8px 12px;
+  display: block;
+  background: #f9f6ff;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.recent-card ul li a:hover {
+  background: #e9d8f9;
+}
+
+.recent-card h3 {
+  color: #6a0dad;
+  margin-bottom: 20px;
+}
+
+.recent-card ul {
+  list-style: none;
+}
+
+.recent-card li {
+  margin-bottom: 15px;
+}
+
+.recent-title {
+  font-weight: 600;
+  color: #6a0dad;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.recent-title:hover {
+  text-decoration: underline;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.search-btn {
+    padding: 12px 20px;
+    font-size: 17px;
+    border-radius: 10px;
+    background: #6a0dad;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    margin: 1px 0;
+    transition: 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #530aab;
+}

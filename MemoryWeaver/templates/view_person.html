@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Person</title>
+    <link rel="stylesheet" href="/static/view_person.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2 class="title">{{ name }}</h2>
+
+        <p><strong>Relation:</strong> {{ relation }}</p>
+
+        <p><strong>Notes:</strong></p>
+        <div class="notes-box">
+            {{ notes }}
+        </div>
+
+        <p class="date">Added on: {{ datetime }}</p>
+
+        <a href="/people" class="back-btn">Back</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search | Memory Weaver</title>
+    <style>
+        body {background: linear-gradient(120deg,#a18cd1,#fbc2eb); font-family: 'Poppins', sans-serif; padding: 40px;}
+        .search-container {max-width: 700px; margin: auto; background:#fff; padding:30px; border-radius:20px;}
+        .search-box {width:100%; padding:10px; font-size:1rem; margin-bottom:10px;}
+        .search-btn {padding:10px; background:#6a0dad; color:white; border:none; width:100%; font-size:1rem; border-radius:10px;}
+        .result-box {margin-top:20px; padding:20px; background:#f9f6ff; border-left:5px solid #6a0dad; border-radius:10px;}
+        .back-btn {display:inline-block; margin-top:10px; text-decoration:none; padding:8px 15px; background:#6a0dad; color:white; border-radius:8px;}
+    </style>
+</head>
+<body>
+<div class="search-container">
+    <h2>🔍 Search Your Memories</h2>
+    <form method="POST">
+        <textarea name="question" class="search-box" rows="3" placeholder="Ask about your memories..." required>{{ request.form.question if request.method=='POST' else '' }}</textarea>
+        <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    {% if answer %}
+    <div class="result-box">
+        {{ answer|safe }}
+    </div>
+    {% endif %}
+    <center>
+    <a href="{{ url_for('journal') }}" class="back-btn">⬅ Back to Journals</a>
+</center>
+</div>
+</body>
+</html>

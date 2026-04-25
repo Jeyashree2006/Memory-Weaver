@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Memory Weaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Memory Weaver</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('journal') }}">Journal</a></li>
+      <li><a href="{{ url_for('people') }}">People</a></li>
+      <li><a href="{{ url_for('calendar') }}">Calendar</a></li>
+      <li><a href="{{ url_for('profile') }}" class="active">Profile</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+
+<section class="profile-section">
+    <div class="profile-box">
+        <h2>👤 Your Profile</h2>
+
+        <div class="profile-info">
+            <p><strong>Full Name:</strong> {{ user.full_name }}</p>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Occupation:</strong> {{ user.occupation }}</p>
+            <p><strong>Interests:</strong> {{ user.interests }}</p>
+        </div>
+
+        <a class="edit-btn" href="{{ url_for('update_profile') }}">Edit Profile</a>
+    </div>
+</section>
+
+</body>
+</html>

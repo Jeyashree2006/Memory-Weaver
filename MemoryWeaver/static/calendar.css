@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #6a0dad;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #6a0dad;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+  background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* Calendar Section */
+.calendar-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 90px);
+  text-align: center;
+}
+
+.calendar-box {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 60px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: #6a0dad;
+  animation: fadeIn 1s ease;
+}
+
+.calendar-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.calendar-box p {
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.date-picker {
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.view-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #6a0dad;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: white;
+  color: #6a0dad;
+}
+
+.memory-output {
+  margin-top: 25px;
+}
+
+.memory-card {
+  background: #9c33e7;
+  padding: 20px;
+  border-radius: 15px;
+  color: #fff;
+  margin-top: 10px;
+  animation: fadeIn 0.8s ease;
+}
+
+.warning {
+  color: #fff;
+  background: rgba(255, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

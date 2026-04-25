@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile | Memory Weaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Memory Weaver</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('journal') }}">Journal</a></li>
+      <li><a href="{{ url_for('people') }}">People</a></li>
+      <li><a href="{{ url_for('calendar') }}">Calendar</a></li>
+      <li><a href="{{ url_for('profile') }}" class="active">Profile</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+
+<section class="profile-section">
+    <div class="profile-box">
+        <h2>✏️ Edit Your Profile</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('update_profile') }}" method="POST">
+
+    <label>Full Name</label>
+    <input type="text" name="full_name" value="{{ user.full_name }}" required>
+
+    <label>Occupation</label>
+    <input type="text" name="occupation" value="{{ user.occupation }}">
+
+    <label>Interests</label>
+    <textarea name="interests">{{ user.interests }}</textarea>
+
+    <button type="submit" class="save-btn">Save Changes</button>
+</form>
+
+
+        <a href="{{ url_for('profile') }}" class="back-btn">← Back to Profile</a>
+    </div>
+</section>
+
+</body>
+</html>

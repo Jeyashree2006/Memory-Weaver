@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People | Memory Weaver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='people.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Memory Weaver</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('journal') }}">Journal</a></li>
+      <li><a href="{{ url_for('people') }}" class="active">People</a></li>
+      <li><a href="{{ url_for('calendar') }}">Calendar</a></li>
+      <li><a href="{{ url_for('profile') }}">Profile</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="people-section">
+    <h2>👥 People You’ve Mentioned</h2>
+    <p class="subtitle">A glance at everyone who became part of your memories.</p>
+
+    <ul><div class="people-grid">
+  {% for p in people_list %}
+    <div class="person-card">
+      <a href="{{ url_for('view_person', person_id=p[0]) }}">
+        {{ p[1] }}
+      </a>
+    </div>
+  {% endfor %}
+</div>
+<a href="{{ url_for('add_person') }}" class="add-btn">➕ Add Person</a>
+</ul>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* -------- PAGE BACKGROUND -------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* -------- FORM CONTAINER -------- */
+.container {
+    width: 350px;
+    background: #ffffffee;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.container h2 {
+    font-size: 22px;
+    color: #4b0082;
+    margin-bottom: 20px;
+}
+
+/* -------- INPUT GROUP -------- */
+.input-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #444;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    background: #faf8ff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #a18cd1;
+    background: #f1e7ff;
+}
+
+/* -------- SAVE BUTTON -------- */
+.save-btn {
+    width: 100%;
+    padding: 10px;
+    background: #4b0082;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background: #7c1ee6;
+}
+
+/* -------- BACK BUTTON -------- */
+.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #4b0082;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #7c1ee6;
+}
